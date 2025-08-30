@@ -6,9 +6,10 @@ import { LoggedEvent } from "@/app/types";
 
 export interface EventsProps {
   isExpanded: boolean;
+  isFullscreenMode?: boolean;
 }
 
-function Events({ isExpanded }: EventsProps) {
+function Events({ isExpanded, isFullscreenMode = false }: EventsProps) {
   const [prevEventLogs, setPrevEventLogs] = useState<LoggedEvent[]>([]);
   const eventLogsContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -35,13 +36,13 @@ function Events({ isExpanded }: EventsProps) {
     <div
       className={
         (isExpanded ? "w-1/2 overflow-auto" : "w-0 overflow-hidden opacity-0") +
-        " transition-all rounded-xl duration-200 ease-in-out flex-col bg-white"
+        ` transition-all duration-200 ease-in-out flex-col bg-white ${isFullscreenMode ? 'rounded-none' : 'rounded-xl'}`
       }
       ref={eventLogsContainerRef}
     >
       {isExpanded && (
         <div>
-          <div className="flex items-center justify-between px-6 py-3.5 sticky top-0 z-10 text-base border-b bg-white rounded-t-xl">
+          <div className={`flex items-center justify-between px-6 py-3.5 sticky top-0 z-10 text-base border-b bg-white ${isFullscreenMode ? 'rounded-none' : 'rounded-t-xl'}`}>
             <span className="font-semibold">Logs</span>
           </div>
           <div>
