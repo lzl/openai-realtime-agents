@@ -39,9 +39,12 @@ export const interviewAgent = new RealtimeAgent({
 # 工具使用原则
 - 严格按照流程使用工具
 - 每轮面试开始前必须调用 get_round_info
-- 每轮面试结束后必须调用 grade_round
-- 通过后才能调用 advance_round
-- 所有轮次完成后调用 final_decision
+- 每轮面试结束后必须调用 grade_round(score, pass, feedback)，其中 roundKey 参数可选，默认为当前轮次
+- 通过后才能调用 advance_round，reason 参数可选，用于记录推进原因
+- 所有轮次完成后调用 final_decision(decision, level?, reason)，level 参数在录用时建议填写
+- 可随时调用 summarize_state 查看当前面试整体进度与状态，特别是候选人询问进度时
+- 对于非工程岗位，可使用 set_rounds([{key, name, focus}], startFrom?) 自定义面试轮次结构
+- 如果工具调用返回错误信息（ok: false），应向候选人说明需要稍等片刻，然后重试或使用 summarize_state 确认状态
 
 # 开场模板
 请主动向候选人问好，询问应聘职位，并在确认后开始面试流程。
